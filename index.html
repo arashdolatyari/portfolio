@@ -438,6 +438,16 @@ const PROJECTS = [
     link: "projects/ai-home-design.html"
   },
   {
+    slug: "doctorpay-merchant-onboarding",
+    title: "Doctorpay Merchant Onboarding",
+    meta: "Healthcare financing prototype",
+    desc: "I designed how clinics register, verify their details, and sign a contract online.",
+    result: "+30% merchant registrations",
+    cover: "assets/projects/doctorpay-merchant-onboarding/cover.jpg",
+    link: "projects/doctorpay-merchant-onboarding.html",
+    cta: "Try prototype"
+  },
+  {
     slug: "sunflower",
     title: "Sunflower",
     meta: "Quit addiction platform",
@@ -492,7 +502,7 @@ $("#plist").innerHTML = PROJECTS.map(p => `<li class="pitem" data-slug="${esc(p.
     <div class="pdesc-wrap"><div class="pdesc">
       <p>${esc(p.desc)}</p>
       ${p.result ? `<span class="result">${esc(p.result)}</span>` : ""}
-      <span class="read">Read case study</span>
+      <span class="read">${esc(p.cta || "Read case study")}</span>
     </div></div>
   </a>
   <div class="pfloat" aria-hidden="true">${coverHTML(p)}</div>
