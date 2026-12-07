@@ -95,14 +95,14 @@
   .evidence { display: grid; align-items: start; gap: 24px; margin-top: 28px; }
   .evidence-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .evidence figure, .scope-evidence figure { min-width: 0; margin: 0; }
-  .visual { display: grid; place-items: center; padding: 18px; border: 1px solid var(--rule); background: var(--canvas); }
-  .visual img { width: auto; height: auto; max-height: 550px; object-fit: contain; }
+  .visual { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: clamp(420px, 50vw, 560px); padding: 16px; border: 1px solid var(--rule); background: var(--canvas); }
+  .visual img { width: 100%; height: 100%; object-fit: contain; }
   figcaption { margin-top: 10px; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
   figcaption strong { display: block; margin-bottom: 4px; color: var(--ink); }
-  .scope-evidence { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-top: 28px; }
+  .scope-evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+  .scope-evidence > div:first-child { grid-column: span 2; }
   .scope-evidence h3 { margin: 0 0 12px; font-size: 1.125rem; }
   .scope-evidence .evidence { margin: 0; }
-  .scope-evidence .visual { padding: 12px; }
   .prototype-intro { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
   .prototype-intro h2 { margin-bottom: 8px; }
   .prototype-intro p { margin: 0; color: var(--muted); }
@@ -111,25 +111,18 @@
   .prototype-frame iframe { display: block; width: 100%; height: 850px; border: 0; background: #fff; }
   .outcomes { display: flex; flex-wrap: wrap; gap: 24px 48px; margin-top: 24px; }
   .update-intro { margin-top: 38px; }
-  .update-evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .update-evidence .visual { min-height: 330px; }
-  .update-evidence .visual img { max-height: 390px; }
-  .settlement-visual { background: #eff3fb; }
-  .settlement-sample { width: min(100%, 360px); padding: 20px; border: 1px solid #293247; border-radius: 16px; background: #171b22; color: #e9edf5; font-family: system-ui, sans-serif; font-size: 1rem; }
-  .settlement-sample p:first-child { margin-bottom: 10px; color: #a9c5ff; font-weight: 700; }
-  .settlement-sample p:last-child { padding: 12px; margin: 0; border-radius: 8px; background: #2a2416; color: #f0dfb8; }
-  @media (max-width: 740px) {
+  @media (max-width: 860px) {
     .scope-evidence { grid-template-columns: minmax(0, 1fr); }
+    .scope-evidence > div:first-child { grid-column: auto; }
+  }
+  @media (max-width: 740px) {
     .prototype-intro { align-items: flex-start; flex-direction: column; gap: 10px; }
     .prototype-frame iframe { height: 970px; }
   }
   @media (max-width: 540px) {
-    .process, .evidence-pair, .update-evidence { grid-template-columns: minmax(0, 1fr); }
+    .process, .evidence-pair { grid-template-columns: minmax(0, 1fr); }
     .process > div + div { border-top: 1px solid var(--rule); border-left: 0; }
-    .visual { padding: 14px; }
-    .visual img { max-height: 500px; }
-    .update-evidence .visual { min-height: 0; }
-    .settlement-visual { padding: 24px; }
+    .visual { height: clamp(395px, 126vw, 550px); padding: 14px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -164,7 +157,7 @@
         <a class="case-link" href="#prototype">Try the prototype</a>
       </div>
       <figure class="hero-image">
-        <img src="../assets/projects/doctorpay-merchant-onboarding/cover.jpg" width="1200" height="600" alt="The Doctorpay onboarding checklist, shown in a phone frame">
+        <img src="../assets/projects/doctorpay-merchant-onboarding/cover.jpg?v=2" width="1600" height="800" alt="The Doctorpay Doctors welcome screen after onboarding is complete">
       </figure>
     </div>
   </header>
@@ -205,11 +198,11 @@
       </div>
       <div class="evidence evidence-pair">
         <figure>
-          <div class="visual"><img src="../assets/projects/doctorpay-merchant-onboarding/registration-steps.png" width="480" height="1012" loading="lazy" alt="Wireframe of the practice signup checklist, with practice details, documents, and online contract signing"></div>
+          <div class="visual"><img src="../assets/projects/doctorpay-merchant-onboarding/registration-steps.png?v=2" width="820" height="1728" loading="lazy" alt="Wireframe of the practice signup checklist, with practice details, documents, and online contract signing"></div>
           <figcaption>The checklist made the whole signup process visible from the start.</figcaption>
         </figure>
         <figure>
-          <div class="visual"><img src="../assets/projects/doctorpay-merchant-onboarding/document-upload.png" width="566" height="1026" loading="lazy" alt="Wireframe of document upload for a contract signer"></div>
+          <div class="visual"><img src="../assets/projects/doctorpay-merchant-onboarding/document-upload.png?v=2" width="820" height="1728" loading="lazy" alt="Wireframe of document upload for a contract signer"></div>
           <figcaption>The document step showed which file was required for each signer.</figcaption>
         </figure>
       </div>
@@ -228,11 +221,11 @@
           <h3>Explored in the prototype</h3>
           <div class="evidence evidence-pair">
             <figure>
-              <div class="visual"><img src="../assets/projects/doctorpay-merchant-onboarding/organization-details.png" width="490" height="976" loading="lazy" alt="Wireframe for collecting a legal entity’s details and information for its authorized signers"></div>
+              <div class="visual"><img src="../assets/projects/doctorpay-merchant-onboarding/organization-details.png?v=2" width="820" height="1728" loading="lazy" alt="Wireframe for collecting a legal entity’s details and information for its authorized signers"></div>
               <figcaption>Organization and signer details</figcaption>
             </figure>
             <figure>
-              <div class="visual"><img src="../assets/projects/doctorpay-merchant-onboarding/signature-status.png" width="490" height="982" loading="lazy" alt="Wireframe showing two of three contract signatures completed, with one still pending"></div>
+              <div class="visual"><img src="../assets/projects/doctorpay-merchant-onboarding/signature-status.png?v=2" width="820" height="1728" loading="lazy" alt="Wireframe showing two of three contract signatures completed, with one still pending"></div>
               <figcaption>Tracking multiple signatures</figcaption>
             </figure>
           </div>
@@ -240,7 +233,7 @@
         <div>
           <h3>Selected for the first release</h3>
           <figure>
-            <div class="visual"><img src="../assets/projects/doctorpay-merchant-onboarding/inquiry-form.png" width="502" height="1038" loading="lazy" alt="Short inquiry form asking for name, role, province, and city before a follow-up call"></div>
+            <div class="visual"><img src="../assets/projects/doctorpay-merchant-onboarding/inquiry-form.png?v=2" width="820" height="1728" loading="lazy" alt="Short inquiry form asking for name, role, province, and city before a follow-up call"></div>
             <figcaption>Short inquiry form with a follow-up call</figcaption>
           </figure>
         </div>
@@ -277,18 +270,13 @@
         <h3>Two changes in one release</h3>
         <p>After launch, some practices selected “Clinic” even though they did not have the operating license required for clinics. Doctors also called the team to ask how settlement plans worked. We addressed both issues in the same update.</p>
       </div>
-      <div class="evidence update-evidence">
+      <div class="evidence evidence-pair">
         <figure>
-          <div class="visual"><img src="../assets/projects/doctorpay-merchant-onboarding/facility-type.png" width="818" height="998" loading="lazy" alt="Updated facility picker showing online signup for practices and a support route for facilities that need an operating license"></div>
+          <div class="visual"><img src="../assets/projects/doctorpay-merchant-onboarding/facility-type.png?v=2" width="820" height="1728" loading="lazy" alt="Updated facility picker showing online signup for practices and a support route for facilities that need an operating license"></div>
           <figcaption><strong>Choosing the right facility type</strong> The picker shows which document each facility needs and how to continue. Applications submitted under the wrong type fell to nearly zero.</figcaption>
         </figure>
         <figure>
-          <div class="visual settlement-visual">
-            <div class="settlement-sample" lang="fa" dir="rtl">
-              <p>تسویه ماهانه</p>
-              <p>فاکتورهای پرداخت‌شده در ۱ تا ۳۰ مهر، از ۱ تا ۸ آبان به حساب شما واریز می‌شوند.</p>
-            </div>
-          </div>
+          <div class="visual"><img src="../assets/projects/doctorpay-merchant-onboarding/settlement-plans.png?v=2" width="820" height="1728" loading="lazy" alt="The Doctorpay settlement screen showing an example of when monthly invoices are paid"></div>
           <figcaption><strong>Understanding settlement plans</strong> A date-based example showed when the money would arrive. Calls about settlement plans dropped by more than 90%.</figcaption>
         </figure>
       </div>
