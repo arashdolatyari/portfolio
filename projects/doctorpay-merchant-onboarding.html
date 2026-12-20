@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Doctorpay Merchant Onboarding — Arash Dolatyari</title>
+<title>Doctorpay Merchant Acquisition — Arash Dolatyari</title>
 <meta name="description" content="How I designed online signup for Doctorpay medical practices, from registration and verification to contract signing.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23D7262F'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'>A</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +92,21 @@
   .process h3 { margin-top: 0; }
   .process ol { margin: 12px 0 0; padding-left: 1.35em; font-size: 1rem; }
   .process li + li { margin-top: 8px; }
+  .merchant-mix, .merchant-types { display: grid; margin: 24px 0; border: 1px solid var(--rule); background: var(--canvas); }
+  .merchant-mix { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .merchant-types { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .merchant-mix > div, .merchant-types > article { padding: clamp(18px, 3vw, 28px); }
+  .merchant-mix > * + *, .merchant-types > * + * { border-left: 1px solid var(--rule); }
+  .merchant-icons { display: flex; flex-wrap: wrap; gap: 16px 24px; padding: 0; margin: 0; list-style: none; }
+  .merchant-icons li { display: grid; gap: 6px; font-size: .9375rem; }
+  .merchant-icon { width: 26px; height: 26px; color: var(--red); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .merchant-share { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 8px; margin: 14px 0 0; font-size: .9375rem; color: var(--muted); }
+  .merchant-share strong { color: var(--red); font-size: 1.25rem; }
+  .merchant-types h3 { margin: 0 0 14px; }
+  .merchant-types dl { margin: 0; font-size: .9375rem; }
+  .merchant-types dt { font-weight: 650; }
+  .merchant-types dd { margin: 0 0 12px; color: var(--muted); }
+  .merchant-types dd:last-child { margin-bottom: 0; }
   .evidence { display: grid; align-items: start; gap: 24px; margin-top: 28px; }
   .evidence-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .evidence figure, .scope-evidence figure { min-width: 0; margin: 0; }
@@ -111,6 +126,9 @@
   .prototype-frame iframe { display: block; width: 100%; height: 850px; border: 0; background: #fff; }
   .outcomes { display: flex; flex-wrap: wrap; gap: 24px 48px; margin-top: 24px; }
   .update-intro { margin-top: 38px; }
+  .post-launch-fix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 24px; margin-top: 40px; }
+  .post-launch-fix h3 { margin-top: 0; }
+  .post-launch-fix figure { margin: 0; }
   @media (max-width: 860px) {
     .scope-evidence { grid-template-columns: minmax(0, 1fr); }
     .scope-evidence > div:first-child { grid-column: auto; }
@@ -120,8 +138,9 @@
     .prototype-frame iframe { height: 970px; }
   }
   @media (max-width: 540px) {
-    .process, .evidence-pair { grid-template-columns: minmax(0, 1fr); }
-    .process > div + div { border-top: 1px solid var(--rule); border-left: 0; }
+    .process, .evidence-pair, .merchant-mix, .merchant-types, .post-launch-fix { grid-template-columns: minmax(0, 1fr); }
+    .process > div + div, .merchant-mix > * + *, .merchant-types > * + * { border-top: 1px solid var(--rule); border-left: 0; }
+    .merchant-mix > div:last-child .merchant-icons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .visual { height: clamp(395px, 126vw, 550px); padding: 14px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -151,6 +170,7 @@
         <div><dt>Role</dt><dd>Product designer</dd></div>
         <div><dt>Company</dt><dd>Doctorpay</dd></div>
         <div><dt>Team</dt><dd>Merchant acquisition and engineering</dd></div>
+        <div><dt>Duration</dt><dd>4 weeks</dd></div>
       </dl>
       <div class="case-preview">
         <div class="result-number"><b>400+</b><span>applications in the first week</span></div>
@@ -189,12 +209,65 @@
     </div>
   </section>
 
+  <section class="part" aria-labelledby="merchant-title">
+    <div class="wrap">
+      <div class="col">
+        <h2 id="merchant-title">Understanding how each merchant type signs up</h2>
+        <p>I met with the merchant acquisition lead to map the types of providers applying to Doctorpay. We reviewed application volumes, what services each type offered, and which details and documents the team needed to verify each applicant.</p>
+      </div>
+      <div class="merchant-mix" role="group" aria-label="Share of applications by merchant type">
+        <div>
+          <ul class="merchant-icons">
+            <li><svg class="merchant-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v5a4 4 0 0 0 8 0V3M4 3h2m4 0h2m-4 9v2a5 5 0 0 0 10 0v-3"/><circle cx="18" cy="9" r="2"/></svg>Medical practices</li>
+          </ul>
+          <p class="merchant-share"><strong>Over 90%</strong> of applications</p>
+        </div>
+        <div>
+          <ul class="merchant-icons">
+            <li><svg class="merchant-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14H4Zm5 0v-5h6v5m-6-10h6m-3-3v6"/></svg>Clinics</li>
+            <li><svg class="merchant-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3m-6 7h6m-3-3v6"/></svg>Outpatient centers</li>
+            <li><svg class="merchant-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3h14v18H5Zm4 0v-5h6v5m-6-11h6m-3-3v6"/></svg>Hospitals</li>
+            <li><svg class="merchant-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v7l-6 8a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-8V3m-7 12h10"/></svg>Labs and others</li>
+          </ul>
+          <p class="merchant-share"><strong>Under 10%</strong> of applications combined</p>
+        </div>
+      </div>
+      <div class="merchant-types" role="group" aria-label="Merchant types by services and verification requirements">
+        <article>
+          <h3>Medical practices</h3>
+          <dl>
+            <dt>Services</dt><dd>Care provided by the doctor’s practice</dd>
+            <dt>Verification</dt><dd>Medical Council registration details and the doctor’s license to practice</dd>
+          </dl>
+        </article>
+        <article>
+          <h3>Hospitals</h3>
+          <dl>
+            <dt>Services</dt><dd>A broad range of services across departments</dd>
+            <dt>Verification</dt><dd>The merchant acquisition team handles facility licensing and authorized signers directly</dd>
+          </dl>
+        </article>
+        <article>
+          <h3>Other facilities</h3>
+          <dl>
+            <dt>Services</dt><dd>Varies across clinics, outpatient centers, and labs</dd>
+            <dt>Verification</dt><dd>Facility operating license details and the number of authorized signers</dd>
+          </dl>
+        </article>
+      </div>
+      <div class="col">
+        <p>Hospitals offered a much broader range of services and needed dedicated handling. I kept them outside the online signup flow from the start, with the merchant acquisition team managing those applications directly.</p>
+        <h3>Deciding what to automate</h3>
+        <p>I contacted Iran’s Medical Council directly and worked with our legal and finance teams to secure API access for verifying doctors. For organizations, the low application volume made a separate API for validating national identifiers too costly, so the merchant acquisition team kept that check manual. With those decisions in place, I started wireframing.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="part" aria-labelledby="design-title">
     <div class="wrap">
       <div class="col">
         <h2 id="design-title">Designing around the work that took longest</h2>
-        <p>I met with the merchant acquisition lead to understand what information the team needed for each type of provider. I reviewed the application data, then worked through several rounds of wireframes with the team.</p>
-        <p>I organized the flow around the work that took longest: collecting practice and doctor details, checking the doctor’s registration, and getting the contract signed. I contacted Iran’s Medical Council to get access to its verification API and designed where that check would happen in the signup flow.</p>
+        <p>I worked through several rounds of wireframes with the team. The flow focused on the steps that took the longest: collecting practice and doctor details, verifying the doctor’s registration, and signing the contract.</p>
       </div>
       <div class="evidence evidence-pair">
         <figure>
@@ -213,8 +286,8 @@
     <div class="wrap">
       <div class="col">
         <h2 id="scope-title">Scope change</h2>
-        <p>I demoed the prototype to engineering, the merchant acquisition team, and the CEO. We considered building a full online signup flow for each facility type. When I reviewed the Porsline data, <strong>92% of applications came from medical practices</strong>. After the demo, we agreed to focus full online signup on those practices for the first release.</p>
-        <p>For hospitals, clinics, outpatient centers, and labs, we chose a short inquiry form. The merchant acquisition team would call applicants directly to continue registration.</p>
+        <p>I demoed the prototype to engineering, the merchant acquisition team, and the CEO. Building full online signup for the remaining facility types would have added development cost and made the flow more complex. Since <strong>92% of Porsline applications came from medical practices</strong>, we quickly narrowed the first release to full online signup for practices.</p>
+        <p>Clinics, outpatient centers, and labs could submit a short inquiry form, then continue registration with the merchant acquisition team by phone. The team continued to handle hospital applications directly.</p>
       </div>
       <div class="scope-evidence">
         <div>
@@ -248,10 +321,10 @@
           <h2 id="prototype-title">Try the prototype</h2>
           <p>Start from the landing page or select a step to explore the Persian signup flow.</p>
         </div>
-        <a class="case-link" href="../assets/projects/doctorpay-merchant-onboarding/prototype.html">Open full page</a>
+        <a class="case-link" href="../assets/projects/doctorpay-merchant-onboarding/prototype.html?v=3">Open full page</a>
       </div>
       <div class="prototype-frame">
-        <iframe id="doctorpay-demo" src="../assets/projects/doctorpay-merchant-onboarding/prototype.html?embed=1" title="Interactive Doctorpay merchant onboarding prototype in Persian" loading="lazy"></iframe>
+        <iframe id="doctorpay-demo" src="../assets/projects/doctorpay-merchant-onboarding/prototype.html?embed=1&amp;v=3" title="Interactive Doctorpay merchant acquisition prototype in Persian" loading="lazy"></iframe>
       </div>
     </div>
   </section>
@@ -259,7 +332,7 @@
   <section class="part" aria-labelledby="impact-title">
     <div class="wrap">
       <div class="col">
-        <h2 id="impact-title">What happened after launch</h2>
+        <h2 id="impact-title">Post-launch insights and improvements</h2>
         <p>More than 400 merchants applied in the first week, and the merchant acquisition team reached its onboarding targets.</p>
       </div>
       <div class="outcomes">
@@ -275,8 +348,18 @@
           <figcaption><strong>Choosing the right facility type</strong> The picker shows which document each facility needs and how to continue. Applications submitted under the wrong type fell to nearly zero.</figcaption>
         </figure>
         <figure>
-          <div class="visual"><img src="../assets/projects/doctorpay-merchant-onboarding/settlement-plans.png?v=2" width="820" height="1728" loading="lazy" alt="The Doctorpay settlement screen showing an example of when monthly invoices are paid"></div>
+          <div class="visual"><img src="../assets/projects/doctorpay-merchant-onboarding/settlement-plans.png?v=3" width="820" height="1728" loading="lazy" alt="The Doctorpay settlement screen showing an example of when monthly invoices are paid"></div>
           <figcaption><strong>Understanding settlement plans</strong> A date-based example showed when the money would arrive. Calls about settlement plans dropped by more than 90%.</figcaption>
+        </figure>
+      </div>
+      <div class="post-launch-fix">
+        <div class="col">
+          <h3>Helping doctors sign in with the right number</h3>
+          <p><strong>20% of users who signed up were doctors who had started with a different phone number.</strong> The system treated them as receptionists, which blocked them from signing their own contracts.</p>
+          <p>After document upload, we added a screen that showed the doctor’s registered number and gave them a way to continue with it. Calls to the merchant acquisition team about this issue <strong>dropped to zero</strong>.</p>
+        </div>
+        <figure>
+          <div class="visual"><img src="../assets/projects/doctorpay-merchant-onboarding/resume-with-doctor-number.webp" width="466" height="996" loading="lazy" alt="Document upload confirmation showing the phone number the doctor should use to continue to settlement and contract signing"></div>
         </figure>
       </div>
     </div>
