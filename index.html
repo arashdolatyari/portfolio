@@ -65,7 +65,7 @@
 
   /* ---------- Hero ---------- */
   .hero { padding: clamp(72px, 14vh, 150px) 0 clamp(72px, 12vh, 120px); }
-  .measure { position: relative; display: inline-block; padding-top: 44px; }
+  .measure { position: relative; min-width: 0; padding-top: 44px; }
   .redline {
     position: absolute; top: 0; left: 0; right: 0; height: 22px;
     color: var(--red); font-size: .875rem; font-weight: 500;
@@ -83,24 +83,22 @@
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
     background: var(--paper); padding: 0 10px; white-space: nowrap;
   }
-  .hero { --h1: clamp(2.6rem, 9.6vw, 8.5rem); }
-  /* Name on the left, photo on the right, both the same height */
-  .name-row { display: flex; align-items: flex-end; justify-content: space-between; gap: clamp(16px, 3vw, 48px); }
-  .measure { flex: 0 1 auto; min-width: 0; }
-  .portrait { margin: 0; flex: 0 0 auto; }
+  .hero-row { display: grid; grid-template-columns: minmax(0, 1fr) min(29%, 300px); align-items: end; gap: clamp(20px, 4vw, 56px); }
+  .portrait { margin: 0; }
   .portrait img {
-    height: calc(var(--h1) * 1.84 + 44px); width: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 35%;
+    width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 35%;
     background: var(--canvas); border: 1px solid var(--rule);
   }
   h1 {
     margin: 0;
-    font-size: var(--h1);
-    line-height: .92;
+    max-width: 16ch;
+    font-size: clamp(2.4rem, 6.5vw, 6.5rem);
+    line-height: .98;
+    text-wrap: balance;
     font-weight: 700;
     letter-spacing: -0.035em;
     font-variation-settings: "opsz" 96, "wdth" 82;
   }
-  h1 span { display: block; }
   .intro { margin-top: 32px !important; max-width: 34ch; font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1.4; margin: 0; letter-spacing: -0.01em; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
   .btn {
@@ -256,6 +254,9 @@
   @media (prefers-reduced-motion: reduce) { .pfloat, .pdesc-wrap { transition: none; } }
   @media (max-width: 640px) {
     body { font-size: 1.0625rem; }
+    .hero-row { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .portrait { width: min(42%, 168px); }
+    .nav .wrap { gap: 8px; }
     .nav ul li[data-optional] { display: none; }
     .brand-name, .brand-mark { display: none; }
     .brand-home { display: inline; color: var(--muted); font-weight: 400; font-size: 1rem; }
@@ -284,16 +285,16 @@
   <!-- Hero -->
   <header class="hero">
     <div class="wrap">
-      <div class="name-row">
+      <div class="hero-row">
         <div class="measure">
           <div class="redline" aria-hidden="true"><span class="line"></span><span class="lbl">5+ years of product design</span></div>
-          <h1><span>Arash</span><span>Dolatyari</span></h1>
+          <h1>I get paid to overthink things so you don't have to.</h1>
         </div>
         <figure class="portrait">
           <img src="assets/arash.jpg" alt="Portrait of Arash Dolatyari, smiling, in a black t-shirt" width="640" height="640">
         </figure>
       </div>
-      <p class="intro">Product designer for AI products. I humanize complex technology and improve the flows where people get stuck.</p>
+      <p class="intro">I’m Arash Dolatyari, a product designer for AI products. I humanize complex technology and improve the flows where people get stuck.</p>
       <div class="actions">
         <a class="btn btn-primary" data-mailto>Email me</a>
         <a class="btn btn-ghost" href="#work">See my work</a>

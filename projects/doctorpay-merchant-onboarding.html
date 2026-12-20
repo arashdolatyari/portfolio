@@ -92,17 +92,23 @@
   .process h3 { margin-top: 0; }
   .process ol { margin: 12px 0 0; padding-left: 1.35em; font-size: 1rem; }
   .process li + li { margin-top: 8px; }
-  .merchant-mix, .merchant-types { display: grid; margin: 24px 0; border: 1px solid var(--rule); background: var(--canvas); }
-  .merchant-mix { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-  .merchant-types { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .merchant-mix > div, .merchant-types > article { padding: clamp(18px, 3vw, 28px); }
-  .merchant-mix > * + *, .merchant-types > * + * { border-left: 1px solid var(--rule); }
+  .merchant-mix { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); margin: 24px 0; border: 1px solid var(--rule); background: var(--canvas); }
+  .merchant-mix > div { padding: clamp(18px, 3vw, 28px); }
+  .merchant-mix > div + div { border-left: 1px solid var(--rule); }
   .merchant-icons { display: flex; flex-wrap: wrap; gap: 16px 24px; padding: 0; margin: 0; list-style: none; }
   .merchant-icons li { display: grid; gap: 6px; font-size: .9375rem; }
   .merchant-icon { width: 26px; height: 26px; color: var(--red); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .merchant-share { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 8px; margin: 14px 0 0; font-size: .9375rem; color: var(--muted); }
   .merchant-share strong { color: var(--red); font-size: 1.25rem; }
-  .merchant-types h3 { margin: 0 0 14px; }
+  .merchant-types { --branch-gap: 22px; --branch-depth: 36px; --branch-line: #A7AAB6; margin: 32px 0; }
+  .merchant-types > h3 { position: relative; width: fit-content; margin: 0 auto var(--branch-depth); padding: 8px 16px; border: 1px solid var(--rule); background: var(--canvas); font-size: 1rem; }
+  .merchant-types > h3::after { content: ""; position: absolute; top: 100%; left: 50%; height: calc(var(--branch-depth) / 2 + 1px); border-left: 1px solid var(--branch-line); }
+  .merchant-branches { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--branch-gap); }
+  .merchant-branches::before { content: ""; position: absolute; top: calc(var(--branch-depth) / -2); inset-inline: calc((100% - 2 * var(--branch-gap)) / 6); border-top: 1px solid var(--branch-line); }
+  .merchant-branches article { position: relative; min-width: 0; padding: clamp(16px, 2.5vw, 24px); border: 1px solid var(--rule); background: var(--canvas); }
+  .merchant-branches article::before { content: ""; position: absolute; bottom: calc(100% + 1px); left: 50%; height: calc(var(--branch-depth) / 2); border-left: 1px solid var(--branch-line); }
+  .merchant-node-title { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 1.125rem; line-height: 1.25; }
+  .merchant-node-title .merchant-icon { flex: 0 0 auto; }
   .merchant-types dl { margin: 0; font-size: .9375rem; }
   .merchant-types dt { font-weight: 650; }
   .merchant-types dd { margin: 0 0 12px; color: var(--muted); }
@@ -137,9 +143,19 @@
     .prototype-intro { align-items: flex-start; flex-direction: column; gap: 10px; }
     .prototype-frame iframe { height: 970px; }
   }
+  @media (max-width: 640px) {
+    .merchant-types { --branch-gap: 12px; --branch-depth: 14px; }
+    .merchant-types > h3 { margin-left: 0; }
+    .merchant-types > h3::after { left: 12px; height: calc(var(--branch-depth) + 1px); }
+    .merchant-branches { grid-template-columns: minmax(0, 1fr); padding-left: 25px; }
+    .merchant-branches::before { display: none; }
+    .merchant-branches article::before { left: -14px; bottom: auto; top: -1px; width: 13px; height: auto; border-left: 0; border-top: 1px solid var(--branch-line); }
+    .merchant-branches article::after { content: ""; position: absolute; left: -14px; top: -1px; bottom: calc(-1 * var(--branch-gap) - 1px); border-left: 1px solid var(--branch-line); }
+    .merchant-branches article:last-child::after { display: none; }
+  }
   @media (max-width: 540px) {
-    .process, .evidence-pair, .merchant-mix, .merchant-types, .post-launch-fix { grid-template-columns: minmax(0, 1fr); }
-    .process > div + div, .merchant-mix > * + *, .merchant-types > * + * { border-top: 1px solid var(--rule); border-left: 0; }
+    .process, .evidence-pair, .merchant-mix, .post-launch-fix { grid-template-columns: minmax(0, 1fr); }
+    .process > div + div, .merchant-mix > div + div { border-top: 1px solid var(--rule); border-left: 0; }
     .merchant-mix > div:last-child .merchant-icons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .visual { height: clamp(395px, 126vw, 550px); padding: 14px; }
   }
@@ -232,29 +248,32 @@
           <p class="merchant-share"><strong>Under 10%</strong> of applications combined</p>
         </div>
       </div>
-      <div class="merchant-types" role="group" aria-label="Merchant types by services and verification requirements">
-        <article>
-          <h3>Medical practices</h3>
-          <dl>
-            <dt>Services</dt><dd>Care provided by the doctor’s practice</dd>
-            <dt>Verification</dt><dd>Medical Council registration details and the doctor’s license to practice</dd>
-          </dl>
-        </article>
-        <article>
-          <h3>Hospitals</h3>
-          <dl>
-            <dt>Services</dt><dd>A broad range of services across departments</dd>
-            <dt>Verification</dt><dd>The merchant acquisition team handles facility licensing and authorized signers directly</dd>
-          </dl>
-        </article>
-        <article>
-          <h3>Other facilities</h3>
-          <dl>
-            <dt>Services</dt><dd>Varies across clinics, outpatient centers, and labs</dd>
-            <dt>Verification</dt><dd>Facility operating license details and the number of authorized signers</dd>
-          </dl>
-        </article>
-      </div>
+      <section class="merchant-types" aria-labelledby="merchant-types-title">
+        <h3 id="merchant-types-title">Merchant types</h3>
+        <div class="merchant-branches">
+          <article>
+            <h4 class="merchant-node-title"><svg class="merchant-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v5a4 4 0 0 0 8 0V3M4 3h2m4 0h2m-4 9v2a5 5 0 0 0 10 0v-3"/><circle cx="18" cy="9" r="2"/></svg>Medical practices</h4>
+            <dl>
+              <dt>Services</dt><dd>Care provided by the doctor’s practice</dd>
+              <dt>Verification</dt><dd>Medical Council registration details and the doctor’s license to practice</dd>
+            </dl>
+          </article>
+          <article>
+            <h4 class="merchant-node-title"><svg class="merchant-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3h14v18H5Zm4 0v-5h6v5m-6-11h6m-3-3v6"/></svg>Hospitals</h4>
+            <dl>
+              <dt>Services</dt><dd>A broad range of services across departments</dd>
+              <dt>Verification</dt><dd>The merchant acquisition team handles facility licensing and authorized signers directly</dd>
+            </dl>
+          </article>
+          <article>
+            <h4 class="merchant-node-title"><svg class="merchant-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8h9v13m0-16h9v16H3m3-9h3m-3 4h3m6-7h3m-3 4h3m-3 4h3"/></svg>Other facilities</h4>
+            <dl>
+              <dt>Services</dt><dd>Varies across clinics, outpatient centers, and labs</dd>
+              <dt>Verification</dt><dd>Facility operating license details and the number of authorized signers</dd>
+            </dl>
+          </article>
+        </div>
+      </section>
       <div class="col">
         <p>Hospitals offered a much broader range of services and needed dedicated handling. I kept them outside the online signup flow from the start, with the merchant acquisition team managing those applications directly.</p>
         <h3>Deciding what to automate</h3>
